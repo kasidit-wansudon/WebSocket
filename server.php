@@ -73,7 +73,7 @@ $server = IoServer::factory(
             new Main()
         )
     ),
-    8090
+    (int) (getenv('PORT') ?: 8090)
 );
 
 $server->run();

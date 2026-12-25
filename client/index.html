@@ -25,7 +25,10 @@
         conn.onmessage = function (e) {
             let data = JSON.parse(e.data); // แปลงข้อมูล JSON ที่ได้รับ
             let chatLog = document.getElementById("chatLog");
-            chatLog.innerHTML += "<p>[" + data.time + "] " + data.message + ` : ${data.key}` + "</p>"; // เพิ่มข้อความใหม่ใน chat log พร้อมเวลาที่ได้รับ
+            // เพิ่มข้อความใหม่ใน chat log พร้อมเวลาที่ได้รับ (textContent กันข้อความที่เป็นโค้ด HTML)
+            let line = document.createElement("p");
+            line.textContent = `[${data.time}] ${data.message} : ${data.key}`;
+            chatLog.appendChild(line);
         };
 
         conn.onerror = function (error) {
